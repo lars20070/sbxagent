@@ -83,15 +83,15 @@ adds Pi's Context7 package.
 | `sbx` (in-sandbox) | `kits/*/*.dockerfile` | `v0.56.0` (SHA-256 verified) |
 | `kit-tck` | `kits/*/*.dockerfile`, CI | `3.0.0-m.13` (SHA-256 verified) |
 | `docker/sandbox-kit` frontend | `# syntax=` line of `kits/*/*.yaml`, `mixins/*/*.yaml` | `3` at `sha256:922fd778…` (kit-spec `v3.0.0-m.13`) |
-| `ruff` | `kits/*/*.yaml` | `0.16.8` |
+| `ruff` | `kits/*/*.yaml` | `0.17.7` |
 | `yamllint` | `kits/*/*.yaml` | `1.38.0` |
-| `markdownlint-cli2` | `kits/*/*.yaml`, CI | `0.23.3` |
-| `cspell` | `kits/*/*.yaml`, CI | `10.3.3` |
-| `playwright` (+ Chromium) | `kits/*/*.yaml` | `1.63.0` |
-| `mermaid-cli` (`mmdc`) | `kits/*/*.yaml` | `11.17.0` |
-| Context7 MCP | `.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, `kits/*/` MCP configs | `4.1.1` |
-| `github-mcp-server` | `kits/*/*.dockerfile` | `1.12.2` (SHA-256 verified) |
-| `@upstash/context7-pi` | `kits/sbxpi/sbxpi.yaml` | `0.1.3` |
+| `markdownlint-cli2` | `kits/*/*.yaml`, CI | `0.24.2` |
+| `cspell` | `kits/*/*.yaml`, CI | `10.7.0` |
+| `playwright` (+ Chromium) | `kits/*/*.yaml` | `1.65.2` |
+| `mermaid-cli` (`mmdc`) | `kits/*/*.yaml` | `12.2.0` |
+| Context7 MCP | `.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, `kits/*/` MCP configs | `4.9.9` |
+| `github-mcp-server` | `kits/*/*.dockerfile` | `2.3.0` (SHA-256 verified) |
+| `@upstash/context7-pi` | `kits/sbxpi/sbxpi.yaml` | `0.2.0` |
 | `esbuild` (TypeScript lint) | `Makefile` | `0.28.2`, fetched via `npx` |
 
 Intentional exceptions that stay on latest:

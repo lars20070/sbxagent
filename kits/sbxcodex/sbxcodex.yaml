@@ -155,11 +155,11 @@ capabilities:
               | jq -e -f /usr/local/lib/sbxagent/network-block.jq >/dev/null
           user: "0"
           description: Check the network-block escalation hook
-        - command: "uv tool install ruff@0.16.8 && uv tool install yamllint@1.38.0"
+        - command: "uv tool install ruff@0.17.7 && uv tool install yamllint@1.38.0"
           user: "1000"
           env: [HTTP_PROXY, HTTPS_PROXY, NO_PROXY, http_proxy, https_proxy, no_proxy]
           description: Ruff and yamllint
-        - command: "npm install --global markdownlint-cli2@0.23.3 cspell@10.3.3"
+        - command: "npm install --global markdownlint-cli2@0.24.2 cspell@10.7.0"
           user: "1000"
           env: [HTTP_PROXY, HTTPS_PROXY, NO_PROXY, http_proxy, https_proxy, no_proxy, NPM_CONFIG_PREFIX]
           description: Markdown and spelling linters
@@ -183,7 +183,7 @@ capabilities:
         - command: |
             set -eu
             [ "${{ kit.args.lite }}" = "false" ] || exit 0
-            npm install --global playwright@1.63.0
+            npm install --global playwright@1.65.2
             playwright install --with-deps chromium
           user: "1000"
           env: [HTTP_PROXY, HTTPS_PROXY, NO_PROXY, http_proxy, https_proxy, no_proxy, NPM_CONFIG_PREFIX]
@@ -193,7 +193,7 @@ capabilities:
             [ "${{ kit.args.lite }}" = "false" ] || exit 0
             # PUPPETEER_SKIP_DOWNLOAD avoids fetching a second Chromium: mmdc
             # reuses the one Playwright just installed.
-            PUPPETEER_SKIP_DOWNLOAD=1 npm install --global @mermaid-js/mermaid-cli@11.17.0
+            PUPPETEER_SKIP_DOWNLOAD=1 npm install --global @mermaid-js/mermaid-cli@12.2.0
             chromium_path="$(NODE_PATH="$(npm root -g)" node -e \
               'console.log(require("playwright").chromium.executablePath())')"
             mmdc_bin="$(command -v mmdc)"
@@ -243,7 +243,7 @@ capabilities:
 
             [mcp_servers.context7]
             command = "npx"
-            args = ["-y", "@upstash/context7-mcp@4.1.1"]
+            args = ["-y", "@upstash/context7-mcp@4.9.9"]
 
             [mcp_servers.github]
             command = "github-mcp-server"

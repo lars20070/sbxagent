@@ -18,13 +18,13 @@ case "$TARGETARCH" in
 amd64)
 	sbx_sha256=4fae2e0517af832b9a202ca1d26fa59292ee58be312559cc9b2225e29b455ed8
 	gms_asset=Linux_x86_64
-	gms_sha256=95843162759da2c31dde082dd145be35db82164594796c294414b69790c2290e
+	gms_sha256=c420926e6a59bf29b18eb80c36f0f48fafb733c3c008bb1d487c294f4d3c6fd7
 	tck_sha256=9aaf699a662e55c35a2930dd4778a7f4e2317b563d64cc9d21622e6bac6f744c
 	;;
 arm64)
 	sbx_sha256=a4d4bd73f543b4e1a31804f3c48569c51311aebeec94eb72096d98fc68ff6985
 	gms_asset=Linux_arm64
-	gms_sha256=2b30f9fcc061b57456cbe38ddc0f13c88863bad49557508a9196f2d1c4cb17a5
+	gms_sha256=6f79d97406ab6ac5a19f418f25ad5eca2a739f8d651d3b59595cbb90c0b8b648
 	tck_sha256=5da07a878f6d9b24f54c21eb8e047185e378deb4680196750e2c80b5c675828e
 	;;
 *)
@@ -47,8 +47,8 @@ fetch "https://github.com/docker/sbx-releases/releases/download/v0.56.0/DockerSa
 	sbx.tar.gz "$sbx_sha256"
 tar xzf sbx.tar.gz docker-sbx/sbx
 install -m 0755 docker-sbx/sbx /out/usr/local/bin/sbx
-# GitHub MCP server v1.12.2, run locally over stdio.
-fetch "https://github.com/github/github-mcp-server/releases/download/v1.12.2/github-mcp-server_${gms_asset}.tar.gz" \
+# GitHub MCP server v2.3.0, run locally over stdio.
+fetch "https://github.com/github/github-mcp-server/releases/download/v2.3.0/github-mcp-server_${gms_asset}.tar.gz" \
 	gms.tar.gz "$gms_sha256"
 tar xzf gms.tar.gz github-mcp-server
 install -m 0755 github-mcp-server /out/usr/local/bin/github-mcp-server
