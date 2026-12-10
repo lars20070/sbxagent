@@ -26,9 +26,8 @@ and this project adheres to
   loads at startup
   ([docker/sbx-releases#878](https://github.com/docker/sbx-releases/issues/878)).
   Before, the agent only saw a link to them and rarely opened it. This applies to
-  local sandboxes; re-create yours to get it. `sbxcursor` sets the same option,
-  but `sbx` writes its file outside the mounted project, and whether Cursor reads
-  it there is not confirmed.
+  local sandboxes; re-create yours to get it. `sbxcursor` is not fixed: `sbx`
+  writes its file outside the mounted project, and Cursor does not load it there.
 
 ## [0.5.1] - 2026-11-19
 
