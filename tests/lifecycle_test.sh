@@ -187,7 +187,7 @@ pass "private mode: own traces only, no sibling traces, no messageboard"
 
 # 7. The host folder disappears after create, while the sandbox is stopped.
 #    The wrapper recreates it on every create, but not on a restart, which sbx
-#    does on its own. sbx v0.54.0 refuses to start such a sandbox, naming the
+#    does on its own. sbx v0.56.0 refuses to start such a sandbox, naming the
 #    missing folder, and docs/traces.md tells users so. Starting anyway would
 #    silently keep that session's traces off the host, so a change here fails.
 sbx stop "${SANDBOX}" >/dev/null 2>&1 || fail "could not stop ${SANDBOX}"
