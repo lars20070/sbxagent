@@ -1,13 +1,13 @@
-# syntax=docker/sandbox-kit:3@sha256:8561468d43a0466e24dd048e3c6c2115d878ee36d71c4571195f1de2a63c2b5b
+# syntax=docker/sandbox-kit:3@sha256:922fd778877714b2353de978c4993b81fe2e1908793630205eedbd7229ca0a1f
 # Schema v3 mixin for Docker's published Pi workload:
 #   sbx run docker.io/sbx/pi --kit ./kits/sbxpi
 # Pi is not one of sbx's built-in agent names, so the workload is named by
 # its registry reference. It floats like the other agents' workloads. The
-# frontend above (kit-spec v3.0.0-m.12, the version sbx v0.54.0 bundles)
+# frontend above (kit-spec v3.0.0-m.13, the version sbx v0.56.0 bundles)
 # builds sbxpi.dockerfile beside this file into the mixin's one layer.
 schemaVersion: "3"
 kind: mixin
-version: "0.5.1"
+version: "0.5.2"
 displayName: Pi with custom toolchain
 description: Pi with custom toolchain
 sourceUrl: https://github.com/lars20070/sbxagent
@@ -175,11 +175,11 @@ capabilities:
             grep -q "export default function" /usr/local/lib/sbxagent/network-block.ts
           user: "0"
           description: Check the network-block escalation guard
-        - command: "uv tool install ruff@0.16.8 && uv tool install yamllint@1.38.0"
+        - command: "uv tool install ruff@0.17.7 && uv tool install yamllint@1.38.0"
           user: "1000"
           env: [HTTP_PROXY, HTTPS_PROXY, NO_PROXY, http_proxy, https_proxy, no_proxy]
           description: Ruff and yamllint
-        - command: "npm install --global markdownlint-cli2@0.23.3 cspell@10.3.3"
+        - command: "npm install --global markdownlint-cli2@0.24.2 cspell@10.7.0"
           user: "1000"
           env: [HTTP_PROXY, HTTPS_PROXY, NO_PROXY, http_proxy, https_proxy, no_proxy, NPM_CONFIG_PREFIX]
           description: Markdown and spelling linters
@@ -203,7 +203,7 @@ capabilities:
         - command: |
             set -eu
             [ "${{ kit.args.lite }}" = "false" ] || exit 0
-            npm install --global playwright@1.63.0
+            npm install --global playwright@1.65.2
             playwright install --with-deps chromium
           user: "1000"
           env: [HTTP_PROXY, HTTPS_PROXY, NO_PROXY, http_proxy, https_proxy, no_proxy, NPM_CONFIG_PREFIX]
@@ -213,7 +213,7 @@ capabilities:
             [ "${{ kit.args.lite }}" = "false" ] || exit 0
             # PUPPETEER_SKIP_DOWNLOAD avoids fetching a second Chromium: mmdc
             # reuses the one Playwright just installed.
-            PUPPETEER_SKIP_DOWNLOAD=1 npm install --global @mermaid-js/mermaid-cli@11.17.0
+            PUPPETEER_SKIP_DOWNLOAD=1 npm install --global @mermaid-js/mermaid-cli@12.2.0
             chromium_path="$(NODE_PATH="$(npm root -g)" node -e \
               'console.log(require("playwright").chromium.executablePath())')"
             mmdc_bin="$(command -v mmdc)"
@@ -267,7 +267,7 @@ capabilities:
         # fetched from the network at first launch.
         - command: |
             set -eu
-            CONTEXT7_PI_VERSION=0.1.3
+            CONTEXT7_PI_VERSION=0.2.0
             pi install "npm:@upstash/context7-pi@${CONTEXT7_PI_VERSION}"
           user: "1000"
           env: [HTTP_PROXY, HTTPS_PROXY, NO_PROXY, http_proxy, https_proxy, no_proxy, NPM_CONFIG_PREFIX]
@@ -281,12 +281,15 @@ capabilities:
           env: [WORKSPACE_DIR]
           description: Add an .editorconfig when the project has none
 
-  # @2 bodies are always placed inline in the agent's profile — here the
-  # workload's ~/.pi/agent/AGENTS.md. The workload offers both @1 and @2
-  # guidance as optional entries, and the two versions cannot compose, so
-  # declaring @2 here selects its @2 profile.
+  # Inline, so every session starts with these rules: they apply to every task.
+  # Without `delivery: inline` a mixin's @2 body becomes a separate file that the
+  # agent opens only if it thinks it needs to (docker/sbx-releases#878).
+  # The profile is the workload's, ~/.pi/agent/AGENTS.md. The workload
+  # offers both @1 and @2 guidance as optional entries, and the two versions
+  # cannot compose, so declaring @2 here selects its @2 profile.
   - type: com.docker.sandbox/agent-context@2
     config:
+      delivery: inline
       content: |
         ## Sandbox environment
         You are in a Docker Sandbox microVM. The user's project is mounted as your

@@ -4,7 +4,7 @@
 #   usage: scripts/validate-kit.sh KIT_DIR [PLATFORMS] [LAYOUT_DIR]
 #
 # KIT_DIR holds <name>.yaml (the descriptor, named after the directory) and,
-# optionally, <name>.dockerfile. sbx v0.54.0 cannot check a v3 source kit
+# optionally, <name>.dockerfile. sbx v0.56.0 cannot check a v3 source kit
 # without its daemon, so this builds the kit with Docker Buildx into a
 # throwaway OCI layout and checks that with kit-tck, which needs no daemon.
 # Neither step sees how kits compose; that is a host check (AGENTS.md).
@@ -36,7 +36,7 @@ descriptor="${kit_dir}/${name}.yaml"
 
 command -v docker >/dev/null 2>&1 || die "docker is required (with Buildx)"
 command -v kit-tck >/dev/null 2>&1 ||
-	die "kit-tck is required: https://github.com/docker/sandbox-kit-spec/releases/tag/v3.0.0-m.12"
+	die "kit-tck is required: https://github.com/docker/sandbox-kit-spec/releases/tag/v3.0.0-m.13"
 
 if [[ -n "${keep}" ]]; then
 	[[ ! -e "${keep}" ]] || die "${keep} already exists"

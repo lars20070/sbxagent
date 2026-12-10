@@ -8,6 +8,47 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-10
+
+### Changed
+
+- `sbx` v0.56.0 is now required, up from v0.54.0
+  ([v0.55.0](https://github.com/docker/sbx-releases/releases/tag/v0.55.0),
+  [v0.56.0](https://github.com/docker/sbx-releases/releases/tag/v0.56.0)). The
+  kits move to kit-spec `v3.0.0-m.13`, the version it bundles. Read
+  [Upgrading to sbx v0.56.0](docs/setup.md#upgrading-to-sbx-v0560) first: `sbx`
+  no longer reads most `DOCKER_SANDBOXES_*` variables.
+- Stop a sandbox before `sbx<agent> rm`. `sbx` now refuses to remove a running
+  one.
+- mermaid-cli `11.17.0` → `12.2.0` (`SBXAGENT_LITE=false` only). Diagrams look
+  different: Mermaid 12 has a new default layout and theme. Set `layout: dagre`,
+  `theme: default` and `look: classic` in a diagram's config to go back to the
+  Dagre layout and classic styling. Sizes can still differ from before, so check
+  diagrams that must fit a fixed space. `mmdc` flags changed too:
+  - PDFs now fit the diagram by default. Remove `--pdfFit`, which is gone. To
+    keep the old default page size, pass `--pdf-paper-format Letter`.
+  - `--size` replaces `--width` and `--height`. It is a single limit, not a
+    separate page width and height: the longer side of a PNG, or the maximum
+    width of an SVG.
+- `github-mcp-server` `1.12.2` → `2.3.0`, with new SHA-256 digests.
+- Ruff `0.16.8` → `0.17.7`. Its default rules changed, and it assumes Python
+  3.11 instead of 3.10 when a project names no version.
+- Minor pin bumps: markdownlint-cli2 `0.23.3` → `0.24.2`, CSpell `10.3.3` →
+  `10.7.0` (CI installs the same two), Playwright `1.63.0` → `1.65.2`
+  (`SBXAGENT_LITE=false` only), the Context7 MCP server `4.1.1` → `4.9.9` in
+  every sandbox and host MCP config, and Pi's Context7 package `0.1.3` →
+  `0.2.0`.
+
+### Fixed
+
+- `sbxclaude`, `sbxcodex` and `sbxpi`: the kit's instructions, such as reporting
+  a blocked host instead of working around it, are now in the file the agent
+  loads at startup
+  ([docker/sbx-releases#878](https://github.com/docker/sbx-releases/issues/878)).
+  Before, the agent only saw a link to them and rarely opened it. This applies to
+  local sandboxes; re-create yours to get it. `sbxcursor` is not fixed: `sbx`
+  writes its file outside the mounted project, and Cursor does not load it there.
+
 ## [0.5.1] - 2026-11-19
 
 ### Changed

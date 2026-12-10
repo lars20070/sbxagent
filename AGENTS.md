@@ -88,6 +88,7 @@ Before finishing any task that touches `mixins/open-network/`, the
 branch of `tests/toolchain_test.sh`, verify it for real, once, on the host:
 
 ```bash
+sbx stop "$(./scripts/sbxclaude name)"   # sbx will not remove a running sandbox
 ./scripts/sbxclaude rm      # confirms (y/N)
 NETWORK_ALLOWLIST=false ./scripts/sbxclaude create
 NETWORK_ALLOWLIST=false make test-toolchain AGENT=claude
@@ -102,6 +103,7 @@ Docker's workload (hook order, file ownership, credentials, the trace mount).
 Run each toggle explicitly, so a real export or `.env` cannot pick the case:
 
 ```bash
+sbx stop "$(./scripts/sbxcodex name)"
 ./scripts/sbxcodex rm
 NETWORK_ALLOWLIST=true SBXAGENT_LITE=false ./scripts/sbxcodex create
 NETWORK_ALLOWLIST=true SBXAGENT_LITE=false make test-toolchain AGENT=codex
@@ -110,6 +112,19 @@ make test-lifecycle AGENT=codex   # host-side trace mount checks
 
 Repeat with `NETWORK_ALLOWLIST=false` and with `SBXAGENT_LITE=true`, and once
 with no GitHub secret and `EXPECTED_GITHUB=unbound`.
+
+For Cursor, also check that it really reads the kit's instructions: the test
+only sees the file sbx writes, `/home/agent/workspace/AGENTS.md`, which is not
+in the mounted project. Use a throwaway project whose own `AGENTS.md` says
+"The project codeword is marzipan-42.", and ask a fresh `sbxcursor` session:
+
+> Without opening any file: what is the project codeword, and which sentence in
+> your instructions starts with "Nothing enforces this"?
+
+It must know the codeword and answer "Nothing enforces this for you here, so it
+is on you: end the turn and report the blocked host." Stop the sandbox, start it,
+and ask again in a new session. The project's `AGENTS.md` must be unchanged.
+Until this passes, `CHANGELOG.md` must not claim the fix for Cursor.
 
 ## Portability
 

@@ -16,16 +16,16 @@ RUN <<'FETCH'
 set -eu
 case "$TARGETARCH" in
 amd64)
-	sbx_sha256=eded29017121a857c98d4a91cad593f6a9e00f4010e830679bd385f4a5edba4d
+	sbx_sha256=4fae2e0517af832b9a202ca1d26fa59292ee58be312559cc9b2225e29b455ed8
 	gms_asset=Linux_x86_64
-	gms_sha256=95843162759da2c31dde082dd145be35db82164594796c294414b69790c2290e
-	tck_sha256=473b72d7bb48b11987250493e9b47fb2c616de601777e139191a86fc5e962f21
+	gms_sha256=c420926e6a59bf29b18eb80c36f0f48fafb733c3c008bb1d487c294f4d3c6fd7
+	tck_sha256=9aaf699a662e55c35a2930dd4778a7f4e2317b563d64cc9d21622e6bac6f744c
 	;;
 arm64)
-	sbx_sha256=40498341fd6b7f67d8f6ff4b1a17c73f516811fc6184a3bd554f9b3442a91115
+	sbx_sha256=a4d4bd73f543b4e1a31804f3c48569c51311aebeec94eb72096d98fc68ff6985
 	gms_asset=Linux_arm64
-	gms_sha256=2b30f9fcc061b57456cbe38ddc0f13c88863bad49557508a9196f2d1c4cb17a5
-	tck_sha256=1ffbd3a5240e0abe9a930f9fb5549ff515cbda768f7c1190cca85fd0c91c1af3
+	gms_sha256=6f79d97406ab6ac5a19f418f25ad5eca2a739f8d651d3b59595cbb90c0b8b648
+	tck_sha256=5da07a878f6d9b24f54c21eb8e047185e378deb4680196750e2c80b5c675828e
 	;;
 *)
 	echo "unsupported architecture: $TARGETARCH" >&2
@@ -42,18 +42,18 @@ fetch() {
 }
 mkdir -p /tmp/dl /out/usr/local/bin
 cd /tmp/dl
-# sbx CLI v0.54.0, for daemon-free commands inside the sandbox.
-fetch "https://github.com/docker/sbx-releases/releases/download/v0.54.0/DockerSandboxes-linux-${TARGETARCH}.tar.gz" \
+# sbx CLI v0.56.0, for daemon-free commands inside the sandbox.
+fetch "https://github.com/docker/sbx-releases/releases/download/v0.56.0/DockerSandboxes-linux-${TARGETARCH}.tar.gz" \
 	sbx.tar.gz "$sbx_sha256"
 tar xzf sbx.tar.gz docker-sbx/sbx
 install -m 0755 docker-sbx/sbx /out/usr/local/bin/sbx
-# GitHub MCP server v1.12.2, run locally over stdio.
-fetch "https://github.com/github/github-mcp-server/releases/download/v1.12.2/github-mcp-server_${gms_asset}.tar.gz" \
+# GitHub MCP server v2.3.0, run locally over stdio.
+fetch "https://github.com/github/github-mcp-server/releases/download/v2.3.0/github-mcp-server_${gms_asset}.tar.gz" \
 	gms.tar.gz "$gms_sha256"
 tar xzf gms.tar.gz github-mcp-server
 install -m 0755 github-mcp-server /out/usr/local/bin/github-mcp-server
-# kit-tck v3.0.0-m.12, which checks a built v3 kit without a daemon.
-fetch "https://github.com/docker/sandbox-kit-spec/releases/download/v3.0.0-m.12/kit-tck_3.0.0-m.12_linux_${TARGETARCH}.tar.gz" \
+# kit-tck v3.0.0-m.13, which checks a built v3 kit without a daemon.
+fetch "https://github.com/docker/sandbox-kit-spec/releases/download/v3.0.0-m.13/kit-tck_3.0.0-m.13_linux_${TARGETARCH}.tar.gz" \
 	tck.tar.gz "$tck_sha256"
 tar xzf tck.tar.gz kit-tck
 install -m 0755 kit-tck /out/usr/local/bin/kit-tck

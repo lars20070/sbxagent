@@ -10,6 +10,7 @@ rest is `sbxpi`.
 - [Environment variables](#environment-variables)
 - [OpenRouter (`sbxpi`, cloud models)](#openrouter-sbxpi-cloud-models)
 - [Ollama (`sbxpi`, local models)](#ollama-sbxpi-local-models)
+- [Upgrading to sbx v0.56.0](#upgrading-to-sbx-v0560)
 - [When a sandbox will not build](#when-a-sandbox-will-not-build)
 
 ## Git over HTTPS
@@ -31,8 +32,9 @@ The secret is optional: without it a sandbox is still created, just with no
 GitHub token. `make test-toolchain` expects one unless you pass
 `EXPECTED_GITHUB=unbound`. A sandbox picks the secret up only when it is
 created, so set it before creating the sandbox, or recreate the sandbox
-afterwards with `sbx<agent> rm` and `sbx<agent> create`. The token is then set
-in every session, `sbx<agent> exec` shells included.
+afterwards: `sbx stop "$(sbx<agent> name)"`, `sbx<agent> rm`, then
+`sbx<agent> create`. The token is then set in every session, `sbx<agent> exec`
+shells included.
 
 ## Environment variables
 
@@ -147,6 +149,27 @@ Adding a model means adding its id to that file and rebuilding: unlike
 OpenRouter, a custom provider has no catalogue for Pi to read, so every id must
 be listed.
 
+## Upgrading to sbx v0.56.0
+
+Three changes since v0.54.0 can affect an existing host:
+
+- **Save your `DOCKER_SANDBOXES_*` settings first.** `sbx` no longer reads most
+  of them. If you require signed kits through
+  `DOCKER_SANDBOXES_KIT_REQUIRE_SIGNATURE`, run
+  `sbx settings set kit.requireSignature true` before upgrading, or signatures
+  become optional. The
+  [v0.55.0 release notes](https://github.com/docker/sbx-releases/releases/tag/v0.55.0)
+  list every variable and its setting.
+- **Start from a project folder, not your home directory.** `sbx` refuses to
+  mount a folder that contains its own state or your credential folders. For the
+  same reason, keep a custom `XDG_STATE_HOME` outside `sbx`'s own folders.
+- **Stop a sandbox before you remove it.** `sbx` refuses to remove a running one.
+
+Then re-create each sandbox, see
+[Rebuild after kit changes](toolchain.md#rebuild-after-kit-changes). Read it
+first if you stored a secret for one sandbox only: removing the sandbox deletes
+it, and the new one is created without it and without an error.
+
 ## When a sandbox will not build
 
 Each install step of a kit logs to a file inside the sandbox, one folder per
@@ -157,6 +180,6 @@ sbx<agent> exec ls /var/log/sbx-kits
 sbx<agent> exec cat /var/log/sbx-kits/<kit>/install-<n>.log
 ```
 
-`sbx` prints the failing step's output at create, too. A failed step on every
-start is only a warning since `sbx` v0.51.0, and the sandbox starts anyway;
-its log is `/var/log/sbx-kit-startup.log`.
+`sbx` prints the failing step's output at create, too. Steps that run on every
+start log to `/var/log/sbx-kit-startup.log` instead, and `sbx` prints the end of
+that log when one fails.

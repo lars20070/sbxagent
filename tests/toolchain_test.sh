@@ -14,22 +14,24 @@ set -euo pipefail
 
 # Which kit built this sandbox. The wrapper names every sandbox
 # <kit>-<slug>-<hash>, so the prefix is the kit name and the command to rerun.
-SANDBOX_ID="${SANDBOX_NAME:-$(hostname)}"
-KIT_NAME="${SANDBOX_ID}"
-KIT_NAME="${KIT_NAME%%-*}"
+SANDBOX="${SANDBOX_NAME:-$(hostname)}"
+KIT_NAME="${SANDBOX%%-*}"
 [[ -n "${KIT_NAME}" ]] || KIT_NAME="sbxclaude"
+# How to rebuild this sandbox, on the host from the repo root, as `make` runs
+# there: no wrapper needs to be on PATH. sbx refuses to remove a running sandbox.
+REBUILD="'sbx stop ${SANDBOX}', './scripts/${KIT_NAME} rm', then './scripts/${KIT_NAME} create'"
 
-EXPECTED_SBX_VERSION="v0.54.0"
-EXPECTED_KIT_TCK_VERSION="3.0.0-m.12"
-EXPECTED_RUFF_VERSION="0.16.8"
+EXPECTED_SBX_VERSION="v0.56.0"
+EXPECTED_KIT_TCK_VERSION="3.0.0-m.13"
+EXPECTED_RUFF_VERSION="0.17.7"
 EXPECTED_YAMLLINT_VERSION="1.38.0"
-EXPECTED_MARKDOWNLINT_VERSION="0.23.3"
-EXPECTED_CSPELL_VERSION="10.3.3"
-EXPECTED_PLAYWRIGHT_VERSION="1.63.0"
-EXPECTED_MERMAID_VERSION="11.17.0"
-EXPECTED_CONTEXT7_MCP_VERSION="4.1.1"
-EXPECTED_GITHUB_MCP_VERSION="1.12.2"
-EXPECTED_CONTEXT7_PI_VERSION="0.1.3"
+EXPECTED_MARKDOWNLINT_VERSION="0.24.2"
+EXPECTED_CSPELL_VERSION="10.7.0"
+EXPECTED_PLAYWRIGHT_VERSION="1.65.2"
+EXPECTED_MERMAID_VERSION="12.2.0"
+EXPECTED_CONTEXT7_MCP_VERSION="4.9.9"
+EXPECTED_GITHUB_MCP_VERSION="2.3.0"
+EXPECTED_CONTEXT7_PI_VERSION="0.2.0"
 
 TESTS=0
 
@@ -118,7 +120,7 @@ check_tool_version github-mcp-server "${EXPECTED_GITHUB_MCP_VERSION}" \
 # Kit-specific files below are written by install hooks, which only re-run on
 # a rebuild. A sandbox created before a kit change has none of them, and a bare
 # "file missing" would read as a broken test rather than a stale sandbox.
-REBUILD_HINT="sandbox may predate this kit change — rebuild: '${KIT_NAME} rm' then '${KIT_NAME}'"
+REBUILD_HINT="sandbox may predate this kit change — rebuild: ${REBUILD}"
 
 # Playwright, Chromium, mermaid-cli and XeTeX are opt-in: the wrapper passes
 # SBXAGENT_LITE to the kit as --kit-arg <kit>.lite=..., and the kit exports it
@@ -331,7 +333,7 @@ sbxcursor) TRACE_DIR="${HOME}/.cursor/projects" ;;
 sbxpi) TRACE_DIR="${HOME}/.pi/agent/sessions" ;;
 *) fail "unknown kit name ${KIT_NAME}" ;;
 esac
-MOUNT_HINT="this sandbox was not created by the wrapper, or predates the trace mount — rebuild: '${KIT_NAME} rm' then '${KIT_NAME}'"
+MOUNT_HINT="this sandbox was not created by the wrapper, or predates the trace mount — rebuild: ${REBUILD}"
 [[ -d "${TRACE_DIR}" && ! -L "${TRACE_DIR}" ]] ||
 	fail "${TRACE_DIR} is not a directory (${MOUNT_HINT})"
 # A mount point is exactly a directory whose own entry in /proc/self/mountinfo
@@ -343,6 +345,27 @@ printf 'toolchain\n' >"${TRACE_MARKER}" ||
 	fail "${TRACE_DIR} is not writable through the mount"
 rm -f "${TRACE_MARKER}"
 pass "the native session-trace folder is the wrapper's host mount, and takes writes"
+
+# The kit's instructions must be in the file the agent loads at startup, not
+# only in a per-kit file it has to decide to open (`delivery: inline` in the
+# descriptor). The paths are the ones Docker's workloads declare. For Cursor
+# this shows that sbx wrote the file, not that Cursor reads it: its project root
+# is $WORKSPACE_DIR, so that part is a host check (AGENTS.md).
+case "${KIT_NAME}" in
+sbxclaude) PROFILE="${HOME}/.claude/CLAUDE.md" ;;
+sbxcodex) PROFILE="${HOME}/.codex/AGENTS.md" ;;
+sbxcursor) PROFILE="${HOME}/workspace/AGENTS.md" ;;
+sbxpi) PROFILE="${HOME}/.pi/agent/AGENTS.md" ;;
+*) fail "unknown kit name ${KIT_NAME}" ;;
+esac
+[[ -f "${PROFILE}" ]] || fail "${PROFILE} is missing (${REBUILD_HINT})"
+# shellcheck disable=SC2016 # the backticks are literal Markdown.
+for line in 'sandbox, and do not work around a block by mirroring, vendoring, retrying' \
+	'Prefer `rg` over recursive `grep`, `ruff` over installing another Python'; do
+	grep -Fq -- "${line}" "${PROFILE}" ||
+		fail "the kit's instructions are not inline in ${PROFILE}: no '${line}' (${REBUILD_HINT})"
+done
+pass "the kit's instructions are inline in ${PROFILE}"
 
 # ---------------------------------------------------------------------------
 # sbxclaude, sbxcodex and sbxpi. All three kits install the same guard filter
@@ -552,7 +575,7 @@ github_credential_bound() {
 	case "${EXPECTED_GITHUB:-bound}" in
 	bound)
 		[[ "${bound}" == yes ]] ||
-			fail "no GitHub token was bound when this sandbox was created. See docs/setup.md, run \`echo \"\$(gh auth token)\" | sbx secret set github\` on the host, then \`./scripts/${KIT_NAME} rm && ./scripts/${KIT_NAME} create\`. Pass EXPECTED_GITHUB=unbound to test the unbound case instead."
+			fail "no GitHub token was bound when this sandbox was created. See docs/setup.md, run \`echo \"\$(gh auth token)\" | sbx secret set github\` on the host, then rebuild: ${REBUILD}. Pass EXPECTED_GITHUB=unbound to test the unbound case instead."
 		pass "a GitHub credential was bound when this sandbox was created"
 		;;
 	unbound)

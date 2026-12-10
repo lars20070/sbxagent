@@ -35,7 +35,7 @@ flowchart LR
     direction TB
     LLM("Anthropic, OpenAI, <br/>OpenRouter, Ollama, ...")
     GH("GitHub, Context7, PyPI, ...")
-    CHROME("Chrome on host system<br/>(one sandbox at a time, profile per<br/>project and agent in<br/>~/.local/state/sbxagent/browserprofiles)")
+    CHROME("Chrome on host system<br/>(browser profiles in<br/>~/.local/state/sbxagent)")
   end
 
   PROJ -.->|"mounts"| VM
@@ -115,7 +115,7 @@ sbxcodex exec bash
 
 You need macOS 14 or later on Apple silicon, or Linux on x86_64 or aarch64 with KVM available. Docker Desktop is not required. Install the `sbx` CLI and sign in.
 
-> **sbx v0.54.0 is required.** sbx is experimental. A later version may break `sbxagent`. On sbx v0.50.0, use the last release built for it, [`0.4.14`](https://github.com/lars20070/sbxagent/releases/tag/v0.4.14).
+> **sbx v0.56.0 is required** for this checkout and for releases after `0.5.1`. sbx is experimental. A later version may break `sbxagent`. On sbx v0.54.0, use release [`0.5.1`](https://github.com/lars20070/sbxagent/releases/tag/v0.5.1); on v0.50.0, use [`0.4.14`](https://github.com/lars20070/sbxagent/releases/tag/v0.4.14). See [Upgrading to sbx v0.56.0](docs/setup.md#upgrading-to-sbx-v0560).
 
 [macOS:](https://docs.docker.com/ai/sandboxes/install/#install-on-macos)
 
@@ -142,7 +142,7 @@ All four commands take the same signatures. `sbx<agent>` below is any of `sbxcla
 | --- | --- |
 | `sbx<agent>` | Attach to the sandbox, creating it if missing |
 | `sbx<agent> create` | Build the sandbox without attaching |
-| `sbx<agent> rm` | Remove the sandbox after confirmation |
+| `sbx<agent> rm` | Remove the sandbox after confirmation; stop it first with `sbx stop "$(sbx<agent> name)"` |
 | `sbx<agent> name` | Print the derived sandbox name |
 | `sbx<agent> version` | Print the kit name and version |
 | `sbx<agent> exec CMD...` | Run a command inside the sandbox |

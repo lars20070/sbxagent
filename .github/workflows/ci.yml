@@ -58,10 +58,10 @@ jobs:
           restore-keys: ${{ runner.os }}-npm-
 
       - name: Install lint tools
-        run: npm install --global markdownlint-cli2@0.23.3 cspell@10.3.3 esbuild@0.28.2
+        run: npm install --global markdownlint-cli2@0.24.2 cspell@10.7.0 esbuild@0.28.2
 
       - name: Install Ruff
-        run: pipx install ruff==0.16.8
+        run: pipx install ruff==0.17.7
 
       - name: Lint (markdownlint, jq, esbuild, yamllint, shellcheck, ruff, cspell)
         run: make lint ESBUILD=esbuild
@@ -91,7 +91,7 @@ jobs:
         run: make test-unit BASH=/bin/bash
 
   # Build every kit for both Linux architectures and check each result with
-  # kit-tck. sbx v0.54.0 cannot check a schema v3 source kit without its
+  # kit-tck. sbx v0.56.0 cannot check a schema v3 source kit without its
   # daemon, so sbx is not involved: how the kits compose with Docker's agent
   # workloads is a host check (AGENTS.md). Linux only, because the macOS
   # runners have no Docker.
@@ -113,8 +113,8 @@ jobs:
       # Same version and digest the kits' recipes pin (docs/toolchain.md).
       - name: Install kit-tck
         env:
-          KIT_TCK_VERSION: 3.0.0-m.12
-          KIT_TCK_SHA256: 473b72d7bb48b11987250493e9b47fb2c616de601777e139191a86fc5e962f21
+          KIT_TCK_VERSION: 3.0.0-m.13
+          KIT_TCK_SHA256: 9aaf699a662e55c35a2930dd4778a7f4e2317b563d64cc9d21622e6bac6f744c
         run: |
           set -euo pipefail
           curl -fsSL \

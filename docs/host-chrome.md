@@ -42,14 +42,14 @@ anything, when:
 
 - another sandbox created with host Chrome still exists, running or
   stopped. The error names it:
-  `host Chrome is already used by <name>; remove that sandbox first`.
+  `host Chrome is already used by <name>; remove it first (…)`.
 - something already listens on host port 9222, usually the Chrome from an
   earlier sandbox. Quit it first.
 
 To move host Chrome to another sandbox:
 
 1. Quit Chrome.
-2. Remove the old sandbox: `sbx<agent> rm` in its project, or `sbx rm <name>`.
+2. Stop and remove the old sandbox: `sbx stop <name>`, then `sbx rm <name>`.
 3. Create the new one with `HOST_CHROME_ACCESS=true`.
 4. Run the two commands it prints.
 
@@ -91,7 +91,8 @@ To move over:
 1. Revoke the old rule:
    `sbx policy rm network --sandbox <name> --resource localhost:9222`.
 2. Quit the old Chrome.
-3. Remove every sandbox you created with host Chrome: `sbx<agent> rm`.
+3. Stop and remove every sandbox you created with host Chrome:
+   `sbx stop <name>`, then `sbx rm <name>`.
 4. Create one again with `HOST_CHROME_ACCESS=true` and run the two commands
    it prints.
 
@@ -104,7 +105,7 @@ The flag is create-time only. In this order:
 
 1. `sbx policy rm network --sandbox <name> --resource localhost:9222`
 2. Stop Chrome. (A WebSocket that is already open may survive step 1.)
-3. `./scripts/sbxclaude rm`
+3. `sbx stop <name>`, then `./scripts/sbxclaude rm`
 4. Create again with the flag off.
 
 The profile folder stays on disk; delete it by hand if you want it gone.

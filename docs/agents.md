@@ -163,9 +163,10 @@ If a subscription login is not picked up, reset it:
 ```bash
 sbx secret rm openai
 sbx secret set openai --oauth
+sbx stop "$(sbxcodex name)"
 sbxcodex rm
 sbxcodex
 ```
 
 A stored API key beats OAuth, and a secret only takes effect when the sandbox
-is created — hence all four lines.
+is created — hence all five lines.
