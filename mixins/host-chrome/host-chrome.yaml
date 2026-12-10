@@ -1,4 +1,4 @@
-# syntax=docker/sandbox-kit:3@sha256:8561468d43a0466e24dd048e3c6c2115d878ee36d71c4571195f1de2a63c2b5b
+# syntax=docker/sandbox-kit:3@sha256:922fd778877714b2353de978c4993b81fe2e1908793630205eedbd7229ca0a1f
 # Let the agent drive a Chrome on the host through the Chrome DevTools Protocol.
 #
 # Stacked by scripts/sbxagent with a second --kit when HOST_CHROME_ACCESS=true.

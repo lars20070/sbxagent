@@ -90,7 +90,7 @@ Usage:
   ${SELF} exec CMD...        Run a command in the sandbox
   ${SELF} inspect            Show the sandbox state
   ${SELF} create             Create without attaching
-  ${SELF} rm                 Remove (destructive; confirms first)
+  ${SELF} rm                 Remove a stopped sandbox (destructive; confirms)
   ${SELF} kit validate       Build the kit and check it (Docker, kit-tck)
   ${SELF} policy log         Show the sandbox policy log
   ${SELF} policy check HOST  Check sandbox network access to HOST
@@ -233,7 +233,7 @@ require_no_other_host_chrome() {
 		# Here-string, not a pipe: grep -q exits early and a pipe writer would
 		# die early, which pipefail turns into a false "no match".
 		if grep -qF 'mixins/host-chrome' <<<"${kits}"; then
-			die "host Chrome is already used by ${name}; remove it first (sbx rm ${name})"
+			die "host Chrome is already used by ${name}; remove it first (sbx stop ${name}, then sbx rm ${name})"
 		fi
 	done <<<"${names}"
 	if (exec 3<>"/dev/tcp/127.0.0.1/${SBXAGENT_CHROME_PROBE_PORT:-9222}") 2>/dev/null; then

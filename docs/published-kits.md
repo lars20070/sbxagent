@@ -24,8 +24,8 @@ published kit for its agent (the *workload*), which `sbx` fetches from
 | `ghcr.io/lars20070/sbxcursor` | `sbxcursor` | `cursor` |
 | `ghcr.io/lars20070/sbxpi` | `sbxpi` | `docker.io/sbx/pi` |
 
-These need `sbx` v0.54.0. On v0.50.0, use the last release built for it,
-`0.4.14`, which runs on its own as `sbx run ghcr.io/lars20070/sbxclaude:0.4.14`.
+Versions after `0.5.1` need `sbx` v0.56.0, and `0.5.1` is built for v0.54.0. On
+v0.50.0, use `0.4.14`, which runs on its own as `sbx run ghcr.io/lars20070/sbxclaude:0.4.14`.
 
 Every command below writes `<version>` for the release you want. The newest is
 on the repository's releases page, and the `latest` tag always points at it.
@@ -107,6 +107,7 @@ which is which and easy to remove afterwards:
 ```bash
 mkdir -p /tmp/kit-test && cd /tmp/kit-test
 sbx run --name kit-test claude --kit ghcr.io/lars20070/sbxclaude:<version>
+sbx stop kit-test
 sbx rm kit-test
 ```
 

@@ -1,9 +1,9 @@
-# syntax=docker/sandbox-kit:3@sha256:8561468d43a0466e24dd048e3c6c2115d878ee36d71c4571195f1de2a63c2b5b
+# syntax=docker/sandbox-kit:3@sha256:922fd778877714b2353de978c4993b81fe2e1908793630205eedbd7229ca0a1f
 # Schema v3 mixin for Docker's published Pi workload:
 #   sbx run docker.io/sbx/pi --kit ./kits/sbxpi
 # Pi is not one of sbx's built-in agent names, so the workload is named by
 # its registry reference. It floats like the other agents' workloads. The
-# frontend above (kit-spec v3.0.0-m.12, the version sbx v0.54.0 bundles)
+# frontend above (kit-spec v3.0.0-m.13, the version sbx v0.56.0 bundles)
 # builds sbxpi.dockerfile beside this file into the mixin's one layer.
 schemaVersion: "3"
 kind: mixin
@@ -281,12 +281,15 @@ capabilities:
           env: [WORKSPACE_DIR]
           description: Add an .editorconfig when the project has none
 
-  # @2 bodies are always placed inline in the agent's profile — here the
-  # workload's ~/.pi/agent/AGENTS.md. The workload offers both @1 and @2
-  # guidance as optional entries, and the two versions cannot compose, so
-  # declaring @2 here selects its @2 profile.
+  # Inline, so every session starts with these rules: they apply to every task.
+  # Without `delivery: inline` a mixin's @2 body becomes a separate file that the
+  # agent opens only if it thinks it needs to (docker/sbx-releases#878).
+  # The profile is the workload's, ~/.pi/agent/AGENTS.md. The workload
+  # offers both @1 and @2 guidance as optional entries, and the two versions
+  # cannot compose, so declaring @2 here selects its @2 profile.
   - type: com.docker.sandbox/agent-context@2
     config:
+      delivery: inline
       content: |
         ## Sandbox environment
         You are in a Docker Sandbox microVM. The user's project is mounted as your

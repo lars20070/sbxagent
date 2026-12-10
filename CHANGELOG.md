@@ -8,6 +8,28 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Changed
+
+- `sbx` v0.56.0 is now required, up from v0.54.0
+  ([v0.55.0](https://github.com/docker/sbx-releases/releases/tag/v0.55.0),
+  [v0.56.0](https://github.com/docker/sbx-releases/releases/tag/v0.56.0)). The
+  kits move to kit-spec `v3.0.0-m.13`, the version it bundles. Read
+  [Upgrading to sbx v0.56.0](docs/setup.md#upgrading-to-sbx-v0560) first: `sbx`
+  no longer reads most `DOCKER_SANDBOXES_*` variables.
+- Stop a sandbox before `sbx<agent> rm`. `sbx` now refuses to remove a running
+  one.
+
+### Fixed
+
+- `sbxclaude`, `sbxcodex` and `sbxpi`: the kit's instructions, such as reporting
+  a blocked host instead of working around it, are now in the file the agent
+  loads at startup
+  ([docker/sbx-releases#878](https://github.com/docker/sbx-releases/issues/878)).
+  Before, the agent only saw a link to them and rarely opened it. This applies to
+  local sandboxes; re-create yours to get it. `sbxcursor` sets the same option,
+  but `sbx` writes its file outside the mounted project, and whether Cursor reads
+  it there is not confirmed.
+
 ## [0.5.1] - 2026-11-19
 
 ### Changed

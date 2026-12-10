@@ -205,13 +205,13 @@ jobs:
       # Digest-checked, also unlike ci.yml: this binary runs install.sh under sudo
       # and then pushes and signs every published kit, so the archive is
       # verified before anything in it is extracted or executed. The digest is
-      # the one the kits pin for the same v0.54.0 Linux archive — the generic
+      # the one the kits pin for the same v0.56.0 Linux archive — the generic
       # and -amd64 assets are byte-identical — so bump SBX_VERSION and
       # SBX_SHA256 together, alongside the kits (docs/toolchain.md).
       - name: Install sbx CLI
         env:
-          SBX_VERSION: v0.54.0
-          SBX_SHA256: eded29017121a857c98d4a91cad593f6a9e00f4010e830679bd385f4a5edba4d
+          SBX_VERSION: v0.56.0
+          SBX_SHA256: 4fae2e0517af832b9a202ca1d26fa59292ee58be312559cc9b2225e29b455ed8
         run: |
           set -euo pipefail
           curl -fsSL \
@@ -241,8 +241,8 @@ jobs:
       # Same version and digest as ci.yml and the kits' recipes.
       - name: Install kit-tck
         env:
-          KIT_TCK_VERSION: 3.0.0-m.12
-          KIT_TCK_SHA256: 473b72d7bb48b11987250493e9b47fb2c616de601777e139191a86fc5e962f21
+          KIT_TCK_VERSION: 3.0.0-m.13
+          KIT_TCK_SHA256: 9aaf699a662e55c35a2930dd4778a7f4e2317b563d64cc9d21622e6bac6f744c
         run: |
           set -euo pipefail
           curl -fsSL \
