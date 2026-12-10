@@ -7,7 +7,7 @@
 # deliberately (docs/toolchain.md).
 schemaVersion: "3"
 kind: mixin
-version: "0.5.1"
+version: "0.5.2"
 displayName: Claude Code with custom toolchain
 description: Claude Code with custom toolchain
 sourceUrl: https://github.com/lars20070/sbxagent

@@ -8,6 +8,8 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-10
+
 ### Changed
 
 - `sbx` v0.56.0 is now required, up from v0.54.0
