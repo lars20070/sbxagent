@@ -8,6 +8,21 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-16
+
+Maintenance release. The kits are the same as in 0.5.2, apart from the version
+number.
+
+### Changed
+
+- The release workflow uses newer pinned actions: `oras-project/setup-oras`
+  `2.0.3` → `2.0.4` and `docker/login-action` `4.7.0` → `4.8.0`.
+
+### Fixed
+
+- Publishing a kit could, in rare cases, stop with a registry error when the
+  version was simply not published yet.
+
 ## [0.5.2] - 2026-12-10
 
 ### Changed
