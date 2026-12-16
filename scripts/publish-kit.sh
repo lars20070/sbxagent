@@ -250,8 +250,7 @@ probe_digest() {
 		PROBE_DIGEST="$(printf '%s\n' "${out}" | jq -r '.digest')"
 		return 0
 	fi
-	if printf '%s\n' "${out}" |
-		grep -qEi 'not found|manifest unknown|name unknown|404'; then
+	if grep -qEi 'not found|manifest unknown|name unknown|404' <<<"${out}"; then
 		return 0
 	fi
 	PROBE_ERROR="${out}"

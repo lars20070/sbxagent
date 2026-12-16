@@ -774,7 +774,7 @@ CHROME_OUT="$(HOST_CHROME_ACCESS=true run_claude "${HOST_CHROME_WORK}" create 2>
 chrome_line="$(printf '%s\n' "${CHROME_OUT}" | grep -- '--remote-debugging-port=9222')"
 reparsed="$(eval "printf '%s\\n' ${chrome_line}")"
 [[ "$(printf '%s\n' "${reparsed}" | grep -c .)" -ge 5 ]] || fail "Chrome line did not re-parse: ${chrome_line}"
-printf '%s\n' "${reparsed}" | grep -Fxq -- "--user-data-dir=${PROFILE_ROOT}/${CHROME_NAME#*-}/sbxclaude" ||
+grep -Fxq -- "--user-data-dir=${PROFILE_ROOT}/${CHROME_NAME#*-}/sbxclaude" <<<"${reparsed}" ||
 	fail "Chrome line lacks the XDG profile path: ${chrome_line}"
 # Awkward characters in the path survive quoting.
 ODD_STATE="${TEST_ROOT}/odd \$x \`y\` 'q' \\b"
@@ -782,7 +782,7 @@ mkdir -p "${ODD_STATE}"
 ODD_OUT="$(XDG_STATE_HOME="${ODD_STATE}" HOST_CHROME_ACCESS=true run_claude "${HOST_CHROME_WORK}" create 2>&1 >/dev/null)"
 odd_line="$(printf '%s\n' "${ODD_OUT}" | grep -- '--remote-debugging-port=9222')"
 odd_parsed="$(eval "printf '%s\\n' ${odd_line}")"
-printf '%s\n' "${odd_parsed}" | grep -Fxq -- "--user-data-dir=${ODD_STATE}/sbxagent/browserprofiles/${CHROME_NAME#*-}/sbxclaude" ||
+grep -Fxq -- "--user-data-dir=${ODD_STATE}/sbxagent/browserprofiles/${CHROME_NAME#*-}/sbxclaude" <<<"${odd_parsed}" ||
 	fail "awkward path did not survive quoting: ${odd_line}"
 # Unset or relative XDG_STATE_HOME falls back to $HOME/.local/state.
 for xdg in "" "relative/state"; do

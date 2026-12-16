@@ -71,7 +71,7 @@ check_tool_version() {
 		fail "${tool} version command failed"
 	fi
 	[[ -n "${output}" ]] || fail "${tool} version command produced no output"
-	printf '%s\n' "${output}" | grep -Fqw "${expected}" ||
+	grep -Fqw "${expected}" <<<"${output}" ||
 		fail "${tool} version mismatch: expected '${expected}' in: ${output}"
 	pass "${tool} is ${expected}"
 }
@@ -314,9 +314,9 @@ esac
 # Sandbox policy allows github.com:443 but not SSH port 22; the kit rewrites
 # GitHub SSH remotes to HTTPS so fetches stay on the allowlist.
 INSTEAD_OF="$(git config --global --get-all url.https://github.com/.insteadOf || true)"
-printf '%s\n' "${INSTEAD_OF}" | grep -Fxq 'git@github.com:' ||
+grep -Fxq 'git@github.com:' <<<"${INSTEAD_OF}" ||
 	fail "missing insteadOf rewrite for git@github.com:"
-printf '%s\n' "${INSTEAD_OF}" | grep -Fxq 'ssh://git@github.com/' ||
+grep -Fxq 'ssh://git@github.com/' <<<"${INSTEAD_OF}" ||
 	fail "missing insteadOf rewrite for ssh://git@github.com/"
 pass "GitHub SSH remotes rewrite to HTTPS"
 
@@ -401,7 +401,7 @@ check_guard_blocks() {
 	[[ -n "${out}" ]] || fail "guard emitted nothing for ${name} (fails open)"
 	[[ "$(jq -r '.continue' <<<"${out}")" == "false" ]] ||
 		fail "guard did not stop the turn for ${name}: ${out}"
-	jq -r '.systemMessage' <<<"${out}" | grep -Fq "${expected}" ||
+	grep -Fq "${expected}" <<<"$(jq -r '.systemMessage' <<<"${out}")" ||
 		fail "guard message for ${name} lacks '${expected}': ${out}"
 	pass "guard stops the turn on ${name}"
 }
@@ -415,10 +415,10 @@ check_guard_no_command() {
 	out="$(guard "${payload}")" || fail "guard failed on ${name}"
 	[[ "$(jq -r '.continue' <<<"${out}")" == "false" ]] ||
 		fail "guard did not stop the turn for ${name}: ${out}"
-	if jq -r '.stopReason, .systemMessage' <<<"${out}" | grep -Fq -- "${token}"; then
+	if grep -Fq -- "${token}" <<<"$(jq -r '.stopReason, .systemMessage' <<<"${out}")"; then
 		fail "guard echoed the untrusted host for ${name}: ${out}"
 	fi
-	if jq -r '.stopReason, .systemMessage' <<<"${out}" | grep -Eq 'sbx policy (allow|rm)'; then
+	if grep -Eq 'sbx policy (allow|rm)' <<<"$(jq -r '.stopReason, .systemMessage' <<<"${out}")"; then
 		fail "guard offered a policy-changing command for ${name}: ${out}"
 	fi
 	pass "guard shows no command for ${name}"
@@ -445,7 +445,7 @@ check_guard_blocks "a PostToolUseFailure block" \
 
 LOCAL_VERDICT="$(guard '{"tool_name":"Bash","tool_input":{"command":"curl -f https://blocked.test"},"error":"Blocked by local rule for blocked.test"}')" ||
 	fail "guard failed on the local-rule payload"
-if jq -r '.systemMessage' <<<"${LOCAL_VERDICT}" | grep -Fq 'sbx policy allow'; then
+if grep -Fq 'sbx policy allow' <<<"$(jq -r '.systemMessage' <<<"${LOCAL_VERDICT}")"; then
 	fail "local-rule message must not suggest 'sbx policy allow': ${LOCAL_VERDICT}"
 fi
 pass "local-rule message removes the deny instead of allowing round it"
@@ -473,7 +473,7 @@ check_guard_blocks "an org-policy block" \
 
 ORG_VERDICT="$(guard '{"tool_response":{"content":"Blocked by org policy"}}')" ||
 	fail "guard failed on the org-policy payload"
-if printf '%s' "${ORG_VERDICT}" | grep -Fq "sbx policy allow"; then
+if grep -Fq "sbx policy allow" <<<"${ORG_VERDICT}"; then
 	fail "org-policy message must not suggest 'sbx policy allow': ${ORG_VERDICT}"
 fi
 pass "org-policy message omits 'sbx policy allow'"
