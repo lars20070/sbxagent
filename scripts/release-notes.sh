@@ -55,7 +55,7 @@ notes="$(awk -v pat="^## \\\\[${pattern}\\\\]" \
 # grep rather than `tr -d '[:space:]'`: AGENTS.md warns that BSD tr is
 # multibyte-aware while GNU tr is byte-oriented, and changelog entries carry
 # non-ASCII punctuation. A bracket expression behaves the same on both.
-printf '%s' "${notes}" | grep -q '[^[:space:]]' ||
+grep -q '[^[:space:]]' <<<"${notes}" ||
 	die "CHANGELOG.md has no content under '## [${version}]'"
 
 printf '%s\n' "${notes}"
