@@ -115,8 +115,6 @@ sbxcodex exec bash
 
 You need macOS 14 or later on Apple silicon, or Linux on x86_64 or aarch64 with KVM available. Docker Desktop is not required. Install the `sbx` CLI and sign in.
 
-> **sbx v0.56.0 is required** for this checkout and for releases after `0.5.1`. sbx is experimental. A later version may break `sbxagent`. On sbx v0.54.0, use release [`0.5.1`](https://github.com/lars20070/sbxagent/releases/tag/v0.5.1); on v0.50.0, use [`0.4.14`](https://github.com/lars20070/sbxagent/releases/tag/v0.4.14). See [Upgrading to sbx v0.56.0](docs/setup.md#upgrading-to-sbx-v0560).
-
 [macOS:](https://docs.docker.com/ai/sandboxes/install/#install-on-macos)
 
 ```bash
