@@ -262,7 +262,7 @@ jobs:
       # login below are skipped and a rehearsal needs no credentials at all.
       - name: Install oras
         if: env.DRY_RUN == ''
-        uses: oras-project/setup-oras@ac735097e22fe643015b0d19645f7c9a69942128 # v2.0.4
+        uses: oras-project/setup-oras@7aaaa39a92a58d993bf61fb110ec1fe52ce4b965 # v2.0.5
 
       # oras (upload, re-tag) and `sbx kit sign` both authenticate through the
       # Docker credential store, so a plain docker login is what they read.
